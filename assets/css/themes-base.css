@@ -170,6 +170,25 @@ body.opening .intro-hint { opacity: 0; animation: none; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .gallery figure:hover img { transform: scale(1.06); }
 
+/* Photos through the sections; each theme sets the frame shape and its --reveal clip */
+.hero-photo, .closing-photo { position: relative; width: min(240px, 56vw); aspect-ratio: 4 / 5; margin: 0 auto 30px; }
+.closing-photo { width: min(300px, 70vw); margin-bottom: 36px; }
+:is(.hero-photo, .closing-photo, .venue-photo, .sec-photo) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sec-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.sec-photo img { height: 120%; margin-top: -10%; object-position: 50% 20%; }
+/* faces show clearly in the band above the text, then the wash keeps the text readable */
+.sec:has(> .sec-photo), .panel:has(> .sec-photo) .panel-in { padding-top: clamp(260px, 46vh, 400px); }
+.sec-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--veil, var(--bg)) 6%, transparent) 0%,
+    color-mix(in srgb, var(--veil, var(--bg)) 20%, transparent) 40%,
+    color-mix(in srgb, var(--veil, var(--bg)) 88%, transparent) 62%,
+    color-mix(in srgb, var(--veil, var(--bg)) 94%, transparent) 100%);
+}
+.sec-photo ~ .wrap, .sec-photo ~ .panel-in { position: relative; z-index: 1; }
+.venue-photo { aspect-ratio: 16 / 9; margin: -10px -6px 26px; overflow: hidden; border-radius: var(--radius); }
+
 /* Venue */
 .venue-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -230,6 +249,7 @@ body.opening .intro-hint { opacity: 0; animation: none; }
 @property --stamp { syntax: "<number>"; inherits: false; initial-value: 1; }
 @property --pop { syntax: "<number>"; inherits: false; initial-value: 1; }
 @property --inked { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --reveal { syntax: "<number>"; inherits: false; initial-value: 0; }
 html.scrolly { scroll-behavior: auto; }
 .btn { translate: calc(var(--bx, 0) * 1px) calc(var(--by, 0) * 1px); scale: var(--bs, 1); }
 .burst { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 150; pointer-events: none; }
@@ -287,6 +307,7 @@ html.scrolly { scroll-behavior: auto; }
 .fx-wind .gallery figure { rotate: calc(var(--wind, 0) * var(--sway, 1) * 4deg); will-change: transform; }
 .fx-wind .gallery figure:nth-child(even) { --sway: -1; }
 .fx-wind :is(.sprig, .branch) { rotate: calc(var(--wind, 0) * 7deg); }
+.fx-wind :is(.hero-photo, .closing-photo) { rotate: calc(var(--tilt, 0deg) + var(--wind, 0) * 3deg); will-change: transform; }
 .fx-leaves .leaves i:nth-child(n) { top: 0; left: 0; animation: none; will-change: transform; }
 
 /* amalfi: pages wobble with the swipe, lemons pop when tapped */
@@ -314,6 +335,9 @@ html.scrolly { scroll-behavior: auto; }
   body { font-size: 18px; }
   .sec { padding: 76px 16px; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  html:not(.fx-hall) .gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 8 / 5; }
+  /* the last photo (9.jpg) has the couple low in the frame */
+  html:not(.fx-hall) .gallery figure:last-child:nth-child(odd) img { object-position: 50% 85%; }
   .timeline::before { left: 8px; }
   .tl-spark { left: 8.5px; }
   .tl-item, .tl-item:nth-child(odd), .tl-item:nth-child(even) { width: 100%; left: 0; text-align: left; padding: 0 0 36px 36px; }

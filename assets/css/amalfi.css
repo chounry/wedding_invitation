@@ -27,6 +27,7 @@
     radial-gradient(circle at 100% 100%, var(--accent-2) 0 13px, transparent 14px);
 }
 /* Palettes: listed in assets/js/palette.js */
+:root[data-palette="sampot"] { --ink: #10434a; --muted: #557378; --accent: #17707f; --accent-2: #10434a; }
 :root[data-palette="capri"] { --ink: #0b4f5c; --muted: #4f7479; --accent: #127a86; --accent-2: #0b4f5c; }
 :root[data-palette="positano"] { --bg: #fffaf5; --ink: #7a3330; --muted: #8d6a64; --accent: #d0675a; --accent-2: #8f3b3b; }
 :root[data-palette="majolica"] { --ink: #24533a; --muted: #5e7564; --accent: #3f7d4e; --accent-2: #24533a; --leaf: #2f5d3a; }
@@ -170,6 +171,9 @@ body.opened .pager { opacity: 1; transform: translate(-50%, 0); }
 .panel.active .gallery figure:nth-child(4) { transition-delay: 0.36s; }
 .panel.active .gallery figure:nth-child(5) { transition-delay: 0.48s; }
 .panel.active .gallery figure:nth-child(6) { transition-delay: 0.6s; }
+.panel.active .gallery figure:nth-child(7) { transition-delay: 0.72s; }
+.panel.active .gallery figure:nth-child(8) { transition-delay: 0.84s; }
+.panel.active .gallery figure:nth-child(9) { transition-delay: 0.96s; }
 
 .venue-card { border: 2px solid var(--accent); outline: 1px dashed var(--line); outline-offset: -10px; position: relative; }
 .btn { border-radius: 999px; font-weight: 500; letter-spacing: 0.14em; }
@@ -180,5 +184,17 @@ body.opened .pager { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 720px) {
   .gallery { gap: 14px; }
+  html:not(.fx-hall) .gallery figure:last-child:nth-child(odd) { aspect-ratio: auto; }
+  html:not(.fx-hall) .gallery figure:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; }
   .panel-in { padding: 46px 16px 88px; }
 }
+
+/* ---------- Photos: tilted postcards that open in a circle ---------- */
+.s-count { --veil: var(--bg); }
+.sec-photo img { height: 100%; margin-top: 0; object-position: 50% 20%; }
+.hero-photo, .closing-photo {
+  rotate: 2deg; background: #fff; padding: 8px;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-2) 18%, transparent);
+}
+.closing-photo { rotate: -2deg; }
+:is(.hero-photo, .closing-photo) img { clip-path: circle(calc((1 - var(--reveal)) * 75%) at 50% 50%); }

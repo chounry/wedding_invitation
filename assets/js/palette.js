@@ -1,16 +1,19 @@
 /* Colour palettes for the themed pages. Load in <head> with data-theme="<theme>" so
    the palette is applied before first paint. Each palette's colours live in the
-   theme's CSS under :root[data-palette="<id>"]; the first entry here is the default.
-   Choice order: ?palette=<id> in the URL, then the guest's last pick, then default. */
+   theme's CSS under :root[data-palette="<id>"], except the first entry, which is the
+   theme's own :root colours. Choice order: ?palette=<id>, the guest's last pick, DEFAULT. */
 (function () {
   "use strict";
 
+  var DEFAULT = "sampot";
+
+  var SAMPOT = ["sampot", "Sampot Teal", "#156173", "#c9d0d0"];
   var PALETTES = {
-    emerald: [["emerald", "Emerald", "#0b382b", "#d8c7a5"], ["sapphire", "Sapphire", "#13294b", "#d9c9a3"], ["burgundy", "Burgundy", "#5a1a24", "#ecd0bb"], ["onyx", "Onyx", "#1c1c1e", "#d9c290"]],
-    palace: [["ivory", "Ivory & Gold", "#f7f2e8", "#c8aa71"], ["rose", "Rose Gold", "#f8efec", "#c9958a"], ["silver", "Silver", "#f2f3f5", "#a7adb8"], ["sage", "Sage", "#f2f3ec", "#a3ab88"]],
-    velvet: [["crimson", "Crimson", "#7a1212", "#c9a882"], ["midnight", "Midnight", "#1b2c5a", "#c3c9d3"], ["forest", "Forest", "#0f4a35", "#c9a882"], ["plum", "Plum", "#5a1f4f", "#dcae9f"]],
-    olive: [["olive", "Olive", "#7f8453", "#722f37"], ["eucalyptus", "Eucalyptus", "#5f7f78", "#4b5e7a"], ["terracotta", "Terracotta", "#b06a4a", "#5c6b47"], ["lavender", "Lavender", "#8a7fa6", "#8a5a6e"]],
-    amalfi: [["amalfi", "Amalfi Blue", "#2455a4", "#f4d342"], ["capri", "Capri", "#127a86", "#f4d342"], ["positano", "Positano", "#d0675a", "#f4d342"], ["majolica", "Majolica", "#3f7d4e", "#f4d342"]]
+    emerald: [["emerald", "Emerald", "#0b382b", "#d8c7a5"], SAMPOT, ["sapphire", "Sapphire", "#13294b", "#d9c9a3"], ["burgundy", "Burgundy", "#5a1a24", "#ecd0bb"], ["onyx", "Onyx", "#1c1c1e", "#d9c290"]],
+    palace: [["ivory", "Ivory & Gold", "#f7f2e8", "#c8aa71"], SAMPOT, ["rose", "Rose Gold", "#f8efec", "#c9958a"], ["silver", "Silver", "#f2f3f5", "#a7adb8"], ["sage", "Sage", "#f2f3ec", "#a3ab88"]],
+    velvet: [["crimson", "Crimson", "#7a1212", "#c9a882"], SAMPOT, ["midnight", "Midnight", "#1b2c5a", "#c3c9d3"], ["forest", "Forest", "#0f4a35", "#c9a882"], ["plum", "Plum", "#5a1f4f", "#dcae9f"]],
+    olive: [["olive", "Olive", "#7f8453", "#722f37"], SAMPOT, ["eucalyptus", "Eucalyptus", "#5f7f78", "#4b5e7a"], ["terracotta", "Terracotta", "#b06a4a", "#5c6b47"], ["lavender", "Lavender", "#8a7fa6", "#8a5a6e"]],
+    amalfi: [["amalfi", "Amalfi Blue", "#2455a4", "#f4d342"], SAMPOT, ["capri", "Capri", "#127a86", "#f4d342"], ["positano", "Positano", "#d0675a", "#f4d342"], ["majolica", "Majolica", "#3f7d4e", "#f4d342"]]
   };
 
   var theme = document.currentScript && document.currentScript.getAttribute("data-theme");
@@ -27,7 +30,7 @@
     else root.setAttribute("data-palette", id);
   }
 
-  var current = (find(new URLSearchParams(location.search).get("palette")) || find(load()) || list[0])[0];
+  var current = (find(new URLSearchParams(location.search).get("palette")) || find(load()) || find(DEFAULT) || list[0])[0];
   apply(current);
 
   function dot(p) {
@@ -73,7 +76,7 @@
         current = p[0];
         save(current);
         var url = new URL(location.href);
-        if (current === list[0][0]) url.searchParams.delete("palette");
+        if (current === DEFAULT) url.searchParams.delete("palette");
         else url.searchParams.set("palette", current);
         history.replaceState(null, "", url);
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

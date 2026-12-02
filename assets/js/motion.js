@@ -306,7 +306,7 @@
 
   function wind() {
     root.classList.add("fx-wind");
-    var swayers = gsap.utils.toArray(".gallery figure, .sprig, .branch");
+    var swayers = gsap.utils.toArray(".gallery figure, .sprig, .branch, .hero-photo, .closing-photo");
     var target = 0, speed = 0, shown = 0;
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: function (self) {
       target = clamp(self.getVelocity() / 2200);
@@ -416,13 +416,45 @@
     });
   }
 
+  /* ================= Photos through the sections ================= */
+  // each theme's CSS turns --reveal (1 hidden, 0 shown) into its own clip shape
+  function revealPhoto(img, vars) {
+    return gsap.fromTo(img, { "--reveal": 1, scale: 1.3 }, Object.assign({ "--reveal": 0, scale: 1, ease: "power3.out" }, vars));
+  }
+
+  function heroPhoto() {
+    var img = document.querySelector(".hero-photo img, .hero .arch img");
+    if (img) revealPhoto(img, { duration: 2.2, delay: 0.35 });
+  }
+
+  function scrollPhotos() {
+    gsap.utils.toArray(".sec-photo img").forEach(function (img) {
+      gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: "none",
+        scrollTrigger: { trigger: img.closest(".sec"), start: "top bottom", end: "bottom top", scrub: true } });
+    });
+    gsap.utils.toArray(".venue-photo img").forEach(function (img) {
+      gsap.fromTo(img, { scale: 1.35 }, { scale: 1, ease: "none",
+        scrollTrigger: { trigger: img, start: "top bottom", end: "bottom 50%", scrub: true } });
+    });
+    gsap.utils.toArray(".closing-photo img").forEach(function (img) {
+      revealPhoto(img, { ease: "none", scrollTrigger: { trigger: img, start: "top 90%", end: "center 55%", scrub: 0.6 } });
+    });
+  }
+
+  function pagePhotos(panel) {
+    panel.querySelectorAll(".closing-photo img").forEach(function (img) { revealPhoto(img, { duration: 1.6, delay: 0.3 }); });
+    panel.querySelectorAll(".venue-photo img, .sec-photo img").forEach(function (img) {
+      gsap.fromTo(img, { scale: 1.3 }, { scale: 1, duration: 2.4, ease: "power2.out" });
+    });
+  }
+
   /* ================= Theme map ================= */
   var FX = {
     emerald: { shape: "ribbon", open: "fountain", finale: "cannons", hero: null, scenes: [stackCards, timelineSpark, dealGallery] },
     palace: { shape: "spark", open: "fountain", finale: "rain", hero: heroFlyThrough, scenes: [timelineSpark, galleryHall] },
     velvet: { shape: "petal", open: "rain", finale: "rain", finaleOpts: { count: innerWidth < 600 ? 110 : 200 },
       hero: heroPushBack, scenes: [actStamps, timelineSpark, stageFlats], countdown: marquee },
-    olive: { shape: "leaf", open: "fountain", finale: "rain", hero: heroPushBack, scenes: [inkTitles, wind, fallingLeaves] },
+    olive: { shape: "leaf", open: null, finale: "rain", hero: heroPushBack, scenes: [inkTitles, wind, fallingLeaves] },
     amalfi: { shape: "dot", open: "fountain", finale: "cannons", finaleOpts: { colors: ["--lemon", "#ffffff", "--lemon", "--leaf"] },
       album: [jelly, lemons] }
   };
@@ -444,6 +476,7 @@
     // pinned scenes must be created top to bottom so later triggers account for their spacers
     if (fx.hero) fx.hero();
     fx.scenes.forEach(function (scene) { scene(); });
+    scrollPhotos();
 
     var bar = document.createElement("div");
     bar.className = "scroll-bar";
@@ -473,6 +506,7 @@
 
   /* ================= Album pages (amalfi) ================= */
   function pageEnter(panel) {
+    pagePhotos(panel);
     panel.querySelectorAll(".sub").forEach(function (el) { riseLines(el); });
     panel.querySelectorAll(".countdown").forEach(function (cd) { dealUnits(cd); });
     if (panel.classList.contains("closing")) finale();
@@ -530,10 +564,15 @@
   }
 
   function start() {
-    play(fx.open);
+    if (fx.open) play(fx.open);
     buzz([14, 60, 24]);
-    if (track) (fx.album || []).forEach(function (scene) { scene(); });
-    else document.fonts.ready.then(scrollScenes);
+    heroPhoto();
+    if (track) {
+      gsap.set(".closing-photo img", { "--reveal": 1 });
+      (fx.album || []).forEach(function (scene) { scene(); });
+    } else {
+      document.fonts.ready.then(scrollScenes);
+    }
     tilt();
     buttons();
   }

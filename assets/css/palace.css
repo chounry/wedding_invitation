@@ -20,6 +20,7 @@
   --radius: 4px;
 }
 /* Palettes: listed in assets/js/palette.js */
+:root[data-palette="sampot"] { --bg: #f1f5f4; --surface: #fbfdfd; --ink: #263f45; --muted: #6f8387; --accent: #1e7f92; --accent-2: #156173; --stone: #e2ebea; --sheen: #bcd3d6; --shine: #f4fbfb; }
 :root[data-palette="rose"] { --bg: #f8efec; --surface: #fffaf8; --ink: #4d3b3b; --muted: #94807d; --accent: #c9958a; --accent-2: #a0665c; --stone: #f0e0da; --sheen: #ecc0b4; --shine: #fff1ec; }
 :root[data-palette="silver"] { --bg: #f2f3f5; --surface: #fcfcfd; --ink: #3b4048; --muted: #858b95; --accent: #a7adb8; --accent-2: #6c7380; --stone: #e6e8ec; --sheen: #d7dce4; --shine: #ffffff; }
 :root[data-palette="sage"] { --bg: #f2f3ec; --surface: #fcfdf8; --ink: #3d4339; --muted: #828a7c; --accent: #a3ab88; --accent-2: #6b7a5a; --stone: #e5e8dc; --sheen: #d3dcb8; --shine: #f8fbef; }
@@ -159,3 +160,8 @@ body {
 }
 .btn { border-radius: 2px; }
 .s-program, .s-gift { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+/* ---------- Photos: arches that fill from the bottom ---------- */
+.s-count { --veil: var(--bg); }
+.closing-photo { border-radius: 999px 999px 0 0; padding: 8px; border: 1px solid var(--accent); background: var(--surface); }
+:is(.arch, .closing-photo) img { border-radius: 999px 999px 0 0; clip-path: inset(calc(var(--reveal) * 100%) 0 0 0 round 999px 999px 0 0); }

@@ -29,6 +29,7 @@
   --wing: 7vw;
 }
 /* Palettes: listed in assets/js/palette.js */
+:root[data-palette="sampot"] { --bg: #03161b; --velvet: #0f5262; --velvet-dark: #08333d; --velvet-hi: #1a6d80; --gold: #c9cfd0; --gold-hi: #eef1f1; --muted: #a8bcbf; --ink: #eef4f4; --paper-ink: #10363f; --surface: #f6f9f9; }
 :root[data-palette="midnight"] { --bg: #070d1f; --velvet: #1b2c5a; --velvet-dark: #0f1a3a; --velvet-hi: #2c4380; --gold: #c3c9d3; --gold-hi: #e6e9ef; --muted: #a9b0bf; --ink: #eef1f6; --paper-ink: #1a2238; --surface: #f7f8fa; }
 :root[data-palette="forest"] { --bg: #03140e; --velvet: #0f4a35; --velvet-dark: #082d20; --velvet-hi: #1a6a4c; --gold: #c9a882; --gold-hi: #e2c7a0; --muted: #b8bba0; --ink: #eef0e8; --paper-ink: #12291f; --surface: #f8f8f2; }
 :root[data-palette="plum"] { --bg: #1d0819; --velvet: #5a1f4f; --velvet-dark: #3a1033; --velvet-hi: #7d3270; --gold: #dcae9f; --gold-hi: #f0cdbf; --muted: #c8a9b4; --ink: #f5ecef; --paper-ink: #3a1631; --surface: #fbf6f7; }
@@ -166,3 +167,11 @@ body.opened .spotlight { opacity: 1; }
 .gallery figure.rv { opacity: 1; transform: none; filter: brightness(0.15); transition: filter 1.4s var(--ease); }
 .gallery figure.rv.in { filter: none; }
 .gallery figure.d2 { transition-delay: 0.25s; } .gallery figure.d3 { transition-delay: 0.5s; }
+
+/* ---------- Photos: framed portraits that open like the curtains ---------- */
+.s-count { --veil: var(--bg); }
+.hero-photo, .closing-photo {
+  padding: 6px; border: 1px solid var(--gold); background: var(--shade);
+  box-shadow: 0 30px 80px -24px color-mix(in srgb, var(--gold) 55%, transparent);
+}
+:is(.hero-photo, .closing-photo) img { clip-path: inset(0 calc(var(--reveal) * 50%)); }

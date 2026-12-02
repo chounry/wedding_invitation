@@ -24,6 +24,7 @@
   --font-body: "Cormorant Garamond", "Noto Serif Khmer", Georgia, serif;
 }
 /* Palettes: listed in assets/js/palette.js */
+:root[data-palette="sampot"] { --green: #0f4652; --green-deep: #06242b; --green-hi: #1b6273; --champagne: #d3dad9; --bg: #f1f4f3; --surface: #fbfdfd; --ink: #10363f; --muted: #6c7b7e; --accent: #a8946a; }
 :root[data-palette="sapphire"] { --green: #13294b; --green-deep: #08142a; --green-hi: #1f3d6b; --champagne: #d9c9a3; --bg: #f3f1ec; --surface: #fffdf9; --ink: #15233d; --muted: #6b7280; --accent: #b49a64; }
 :root[data-palette="burgundy"] { --green: #5a1a24; --green-deep: #2e0a10; --green-hi: #7a2a35; --champagne: #ecd0bb; --bg: #f8f0ec; --surface: #fffaf7; --ink: #4a1720; --muted: #86706f; --accent: #b98a6e; }
 :root[data-palette="onyx"] { --green: #1c1c1e; --green-deep: #0b0b0c; --green-hi: #2f2f33; --champagne: #d9c290; --bg: #f4f2ee; --surface: #ffffff; --ink: #1f1f22; --muted: #75736e; --accent: #b89a5e; }
@@ -141,3 +142,8 @@ body.opening .env-to { opacity: 0; }
 .gallery figure { border-radius: 4px; outline: 1px solid var(--line); outline-offset: 5px; }
 .gallery figure.rv { transform: scale(0.92); }
 .gallery figure.rv.in { transform: none; }
+
+/* ---------- Photos: gold-ringed cameos that open from the centre ---------- */
+.s-count { --veil: var(--green); }
+.hero-photo, .closing-photo { border-radius: 50%; padding: 7px; border: 1px solid var(--champagne); }
+:is(.hero-photo, .closing-photo) img { border-radius: 50%; clip-path: inset(calc(var(--reveal) * 50%) round 50%); }

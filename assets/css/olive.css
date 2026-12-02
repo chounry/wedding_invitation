@@ -22,6 +22,7 @@
   --radius: 10px;
 }
 /* Palettes: listed in assets/js/palette.js */
+:root[data-palette="sampot"] { --bg: #f8fbfa; --ink: #2e3f42; --muted: #718285; --accent: #1e7383; --accent-2: #156173; --wine: #9a8656; --linen: #e1e9e8; }
 :root[data-palette="eucalyptus"] { --bg: #f9fbf8; --ink: #33403d; --muted: #74807c; --accent: #5f7f78; --accent-2: #4d6b65; --wine: #4b5e7a; --linen: #e2e6e0; }
 :root[data-palette="terracotta"] { --bg: #fdf8f2; --ink: #43332a; --muted: #8a776a; --accent: #b06a4a; --accent-2: #92543a; --wine: #5c6b47; --linen: #efe2d3; }
 :root[data-palette="lavender"] { --bg: #fbfaf9; --ink: #3d3846; --muted: #7e7888; --accent: #8a7fa6; --accent-2: #6f6590; --wine: #8a5a6e; --linen: #e8e3ec; }
@@ -164,3 +165,16 @@ body.opened .branch ellipse, body.opened .branch circle { scale: 1; transition: 
   .countdown .unit { min-width: 0; }
   .tl-item:nth-child(odd)::after, .tl-item:nth-child(even)::after { left: -6px; right: auto; }
 }
+
+/* ---------- Photos: taped polaroids, inked in from the left ---------- */
+.s-count { --veil: color-mix(in srgb, var(--linen) 50%, var(--bg)); }
+.hero-photo, .closing-photo {
+  --tilt: -3deg; rotate: var(--tilt); background: var(--surface); padding: 10px 10px 34px;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.closing-photo { --tilt: 2deg; }
+.hero-photo::before, .closing-photo::before {
+  content: ""; position: absolute; z-index: 1; top: -12px; left: 50%; width: 86px; height: 24px; margin-left: -43px;
+  background: color-mix(in srgb, var(--linen) 85%, transparent); rotate: 4deg;
+}
+:is(.hero-photo, .closing-photo) img { clip-path: inset(0 calc(var(--reveal) * 100%) 0 0); }
