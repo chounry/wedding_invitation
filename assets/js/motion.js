@@ -298,8 +298,6 @@
       gsap.fromTo(t, { "--inked": 0 }, { "--inked": 1, ease: "none",
         scrollTrigger: { trigger: t, start: "top 90%", end: "top 50%", scrub: 0.5 } });
     });
-    var names = document.querySelector(".hero .names");
-    if (names) gsap.fromTo(names, { "--inked": 0 }, { "--inked": 1, duration: 2.4, ease: "power2.inOut", delay: 0.3 });
   }
 
   var gust = { v: 0 };

@@ -15,6 +15,7 @@
   "use strict";
 
   var WEDDING_DATE = new Date("2026-12-18T14:00:00+07:00");
+  var CELEBRATION_ENDS = new Date("2026-12-20T00:00:00+07:00");
 
   var body = document.body;
   var intro = document.querySelector(".intro");
@@ -204,8 +205,17 @@
     void el.offsetWidth;
     el.classList.add("flip");
   }
+  var countdownBox = document.querySelector(".countdown");
+  var countdownMessages = Array.prototype.slice.call(document.querySelectorAll("[data-cd-msg]"));
+  function showMessage(now) {
+    var phase = now < CELEBRATION_ENDS ? "during" : "after";
+    countdownBox.hidden = true;
+    countdownMessages.forEach(function (m) { m.hidden = m.getAttribute("data-cd-msg") !== phase; });
+  }
   function tick() {
-    var diff = Math.max(0, WEDDING_DATE - new Date());
+    var now = new Date();
+    if (now >= WEDDING_DATE && countdownMessages.length) return showMessage(now);
+    var diff = Math.max(0, WEDDING_DATE - now);
     set(cd.days, String(Math.floor(diff / 86400000)));
     set(cd.hours, pad(Math.floor((diff / 3600000) % 24)));
     set(cd.minutes, pad(Math.floor((diff / 60000) % 60)));
@@ -224,10 +234,41 @@
   var imgs = Array.prototype.slice.call(document.querySelectorAll(".gallery img"));
   var lb = document.querySelector(".lightbox");
   if (lb && imgs.length) {
-    var lbImg = lb.querySelector("img"), cur = 0;
-    var show = function (i) { cur = i; lbImg.src = imgs[i].src; lbImg.alt = imgs[i].alt; };
+    var lbImg = lb.querySelector("img"), lbCount = lb.querySelector(".lx-count"), cur = 0;
+    var SWIPE_PX = 50;
+    var show = function (i, from) {
+      cur = i;
+      lbImg.src = imgs[i].src;
+      lbImg.alt = imgs[i].alt;
+      if (lbCount) lbCount.textContent = digits((i + 1) + " / " + imgs.length);
+      lbImg.classList.remove("from-left", "from-right");
+      if (!from) return;
+      void lbImg.offsetWidth;
+      lbImg.classList.add("from-" + from);
+    };
     var close = function () { lb.classList.remove("active"); };
-    var step = function (n) { show((cur + n + imgs.length) % imgs.length); };
+    var step = function (n) { show((cur + n + imgs.length) % imgs.length, n > 0 ? "right" : "left"); };
+
+    var dragStartX = null;
+    lbImg.draggable = false;
+    lbImg.addEventListener("pointerdown", function (e) {
+      dragStartX = e.clientX;
+      lbImg.setPointerCapture(e.pointerId);
+      lbImg.classList.add("dragging");
+    });
+    lbImg.addEventListener("pointermove", function (e) {
+      if (dragStartX !== null) lbImg.style.translate = (e.clientX - dragStartX) + "px 0";
+    });
+    var endDrag = function (e) {
+      if (dragStartX === null) return;
+      var dx = e.clientX - dragStartX;
+      dragStartX = null;
+      lbImg.classList.remove("dragging");
+      lbImg.style.translate = "";
+      if (Math.abs(dx) > SWIPE_PX) step(dx < 0 ? 1 : -1);
+    };
+    lbImg.addEventListener("pointerup", endDrag);
+    lbImg.addEventListener("pointercancel", endDrag);
     imgs.forEach(function (im, i) {
       im.addEventListener("click", function () { show(i); lb.classList.add("active"); });
     });
