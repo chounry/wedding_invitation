@@ -22,6 +22,7 @@
     "18 · 19 . 12 . 2026": "១៨ · ១៩ . ១២ . ២០២៦",
     "2026": "២០២៦",
     "Siem Reap, Cambodia": "ខេត្តសៀមរាប ប្រទេសកម្ពុជា",
+    "Siem Reap": "ខេត្តសៀមរាប",
 
     // page titles
     "Chounry & Pisey — Emerald Seal": "ជូនរី & ពិសី — Emerald Seal",
@@ -113,7 +114,7 @@
     "Gold": "ពណ៌មាស",
     "Cream": "ពណ៌គ្រីម",
     "Light pink": "ពណ៌ផ្កាឈូកស្រាល",
-    "The dinner is at Borey Apeapipea Restaurant, Building C.": "នៅ ភោជនីយដ្ឋាន បុរីអាពាហ៍ពិពាហ៍ អាគារ C ដោយមេត្រីភាព ចប់កម្មវិធី!",
+    "The dinner is at Borey Apeah Pipeah, Building C.": "នៅ ភោជនីយដ្ឋាន បុរីអាពាហ៍ពិពាហ៍ អាគារ C ដោយមេត្រីភាព ចប់កម្មវិធី!",
 
     // gallery
     "Memories": "អនុស្សាវរីយ៍",
@@ -135,8 +136,17 @@
     "The Venue": "ទីតាំងកម្មវិធី",
     "Angkor Wat": "ប្រាសាទអង្គរវត្ត",
     "Siem Reap, Cambodia · placeholder address": "ខេត្តសៀមរាប ប្រទេសកម្ពុជា · អាសយដ្ឋានបណ្តោះអាសន្ន",
+    "Siem Reap · placeholder address": "ខេត្តសៀមរាប · អាសយដ្ឋានបណ្តោះអាសន្ន",
     "Wedding venue map": "ផែនទីទីតាំងមង្គលការ",
     "Get Directions": "មើលផែនទី",
+    "Locations": "ទីតាំងកម្មវិធី",
+    "Wedding ceremonies · 18–19 December": "ពិធីមង្គលការ · ថ្ងៃទី១៨–១៩ ខែធ្នូ",
+    "The Bride's Home": "ផ្ទះខាងស្រី",
+    "Map to the bride's home": "ផែនទីទៅផ្ទះខាងស្រី",
+    "Wedding dinner · Saturday 19 December, 5:00 PM": "ពិសាភោជនាហារពេលល្ងាច · ថ្ងៃសៅរ៍ ទី១៩ ខែធ្នូ ម៉ោង ៥:០០ ល្ងាច",
+    "Borey Apeah Pipeah": "ភោជនីយដ្ឋាន បុរីអាពាហ៍ពិពាហ៍",
+    "Building C · Street 22, Siem Reap": "អាគារ C · ផ្លូវលេខ ២២ ខេត្តសៀមរាប",
+    "Map to Borey Apeah Pipeah": "ផែនទីទៅភោជនីយដ្ឋាន បុរីអាពាហ៍ពិពាហ៍",
 
     // gift + closing
     "With love": "ដោយក្តីស្រឡាញ់",
