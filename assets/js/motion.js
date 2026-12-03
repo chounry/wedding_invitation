@@ -144,7 +144,7 @@
 
   var finaleDone = false;
   function finale() {
-    if (finaleDone) return;
+    if (finaleDone || !fx.finale) return;
     finaleDone = true;
     play(fx.finale, fx.finaleOpts);
     buzz(20);
@@ -454,7 +454,7 @@
     palace: { shape: "spark", open: "fountain", finale: "rain", hero: heroFlyThrough, scenes: [timelineSpark, galleryHall] },
     velvet: { shape: "petal", open: "rain", finale: "rain", finaleOpts: { count: innerWidth < 600 ? 110 : 200 },
       hero: heroPushBack, scenes: [actStamps, timelineSpark, stageFlats], countdown: marquee },
-    olive: { shape: "leaf", open: null, finale: "rain", hero: heroPushBack, scenes: [inkTitles, wind, fallingLeaves] },
+    olive: { shape: "leaf", open: null, finale: null, hero: heroPushBack, scenes: [inkTitles, wind, fallingLeaves] },
     amalfi: { shape: "dot", open: "fountain", finale: "cannons", finaleOpts: { colors: ["--lemon", "#ffffff", "--lemon", "--leaf"] },
       album: [jelly, lemons] }
   };
