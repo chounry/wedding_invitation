@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var WEDDING_DATE = new Date("2026-12-18T07:00:00");
+  var WEDDING_DATE = new Date("2026-12-18T14:00:00+07:00");
 
   var body = document.body;
   var intro = document.querySelector(".intro");

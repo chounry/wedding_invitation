@@ -28,7 +28,7 @@
 
   /* ---------- Countdown ---------- */
   // EDIT ME: wedding start date/time (local)
-  var WEDDING_DATE = new Date("2026-12-18T07:00:00");
+  var WEDDING_DATE = new Date("2026-12-18T14:00:00+07:00");
   var el = {
     days: document.querySelector('[data-cd="days"]'),
     hours: document.querySelector('[data-cd="hours"]'),
