@@ -101,7 +101,7 @@
     "Jeav Khan Sla": "ពិធីជាវខាន់ស្លា",
     "Greeting the Sun": "ពិធីសំពះព្រះអាទិត្យ",
     "Gift Procession": "ពិធីហែជំនូន (កំណត់) ចូលរោងជ័យ",
-    "Rings and Marriage Registration": "ពិធីបំពាក់ចិញ្ជៀន និងចុះសំបុត្រអាពាហ៍ពិពាហ៍",
+    "Rings and Civil Registration": "ពិធីបំពាក់ចិញ្ចៀន និង ការចុះអេតាស៊ីវិល (សំបុត្រអាពាហ៍ពិពាហ៍)",
     "Candle Blessing and Knot-tying": "ពិធីបង្វិលពពិល និងសំពះផ្ទឹមសែនចងដៃ",
     "Lunch": "អញ្ជើញភ្ញៀវកិត្តិយសពិសាអាហារថ្ងៃត្រង់",
     "Wedding Dinner": "អញ្ជើញភ្ញៀវកិត្តិយសពិសាភោជនាហារពេលល្ងាច",
@@ -109,6 +109,10 @@
     "Wear white and silver": "ពណ៌ស + ប្រាក់",
     "Wear gold": "ពណ៌មាស",
     "Wear cream or soft lotus pink": "ពណ៌គ្រីម និងផ្កាឈូកស្រាល",
+    "Olive": "ពណ៌អូលីវ",
+    "Gold": "ពណ៌មាស",
+    "Cream": "ពណ៌គ្រីម",
+    "Light pink": "ពណ៌ផ្កាឈូកស្រាល",
     "The dinner is at Borey Apeapipea Restaurant, Building C.": "នៅ ភោជនីយដ្ឋាន បុរីអាពាហ៍ពិពាហ៍ អាគារ C ដោយមេត្រីភាព ចប់កម្មវិធី!",
 
     // gallery
