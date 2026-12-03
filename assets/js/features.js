@@ -4,7 +4,8 @@
   "use strict";
 
   var FEATURES = {
-    gift: false
+    gift: false,
+    designs: false
   };
 
   Object.keys(FEATURES).forEach(function (name) {

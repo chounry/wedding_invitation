@@ -1,245 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chounry &amp; Pisey — Choose a Design</title>
-<meta name="description" content="Preview the wedding invitation designs for Oun Chounry &amp; Sorm Pisey." />
+<title>Chounry &amp; Pisey — Olive Letter</title>
+<meta name="description" content="The wedding of Oun Chounry &amp; Sorm Pisey — 18–19 December 2026." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #14100d;
-    --bg-2: #1d1712;
-    --gold: #d4af5f;
-    --gold-deep: #b8901f;
-    --cream: #f4ecdd;
-    --muted: #a99c86;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --font-script: "Great Vibes", cursive;
-    --font-heading: "Playfair Display", Georgia, serif;
-    --font-body: "Cormorant Garamond", Georgia, serif;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: var(--font-body);
-    background: radial-gradient(circle at 50% -10%, #2a211a 0%, var(--bg) 55%);
-    color: var(--cream);
-    min-height: 100vh;
-    line-height: 1.6;
-  }
-  a { color: inherit; text-decoration: none; }
-
-  .hub-head { text-align: center; padding: 72px 24px 20px; }
-  .hub-head .kicker { font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); }
-  .hub-head .names {
-    font-family: var(--font-heading);
-    font-size: clamp(38px, 7vw, 74px);
-    font-weight: 600;
-    margin: 14px 0 6px;
-    line-height: 1.1;
-  }
-  .hub-head .names .amp { font-family: var(--font-script); font-weight: 400; color: var(--gold); font-size: 0.62em; }
-  .hub-head .date { letter-spacing: 0.2em; text-transform: uppercase; font-size: 15px; color: var(--muted); }
-  .hub-head .prompt { margin-top: 20px; font-style: italic; font-size: 20px; color: var(--cream); opacity: 0.9; }
-  .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 20px 0 6px; }
-  .ornament::before, .ornament::after { content: ""; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-  .ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
-  .ornament span { color: var(--gold); }
-
-  .grid {
-    max-width: 1080px;
-    margin: 30px auto 80px;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
-  }
-  .design-card {
-    display: block;
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--bg-2);
-    border: 1px solid rgba(212,175,95,0.22);
-    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
-    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s;
-    position: relative;
-  }
-  .design-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(212,175,95,0.6);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.55);
-  }
-  .dc-preview {
-    height: 220px;
-    position: relative;
-    overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    text-align: center;
-  }
-  .dc-preview .mini {
-    font-family: var(--font-heading);
-    font-size: 30px;
-    z-index: 2;
-    text-shadow: 0 3px 16px rgba(0,0,0,0.5);
-  }
-  .dc-preview .mini .amp { font-family: var(--font-script); color: var(--gold); }
-  .dc-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
-  .dc-photo::after { content: ""; position: absolute; inset: 0; background: rgba(15,11,8,0.5); }
-
-  /* preview flavors */
-  .pv-story  { color: #f4ecdd; }
-  .pv-split  { background: linear-gradient(120deg, #b9765a 0 50%, #faf7f2 50% 100%); }
-  .pv-split .mini { color: #2a2521; }
-  .pv-emerald { background: radial-gradient(circle at 50% 30%, #145643, #031e16); }
-  .pv-emerald .mini { color: #d8c7a5; }
-  .pv-palace { background: linear-gradient(90deg, #ebdfc6, #f8f1e2 49.6%, #c8aa71 49.8% 50.2%, #f8f1e2 50.4%, #ebdfc6); }
-  .pv-palace .mini { color: #a77d3f; text-shadow: none; }
-  .pv-amalfi {
-    background-color: #fffdf8;
-    background-image:
-      radial-gradient(circle at 50% 50%, #f4d342 0 6px, transparent 7px),
-      radial-gradient(circle at 50% 50%, transparent 0 17px, #2455a4 18px 20px, transparent 21px),
-      radial-gradient(circle at 0 0, #173b8f 0 13px, transparent 14px),
-      radial-gradient(circle at 100% 0, #173b8f 0 13px, transparent 14px),
-      radial-gradient(circle at 0 100%, #173b8f 0 13px, transparent 14px),
-      radial-gradient(circle at 100% 100%, #173b8f 0 13px, transparent 14px);
-    background-size: 56px 56px;
-  }
-  .pv-amalfi .mini { color: #173b8f; background: #fffdf8; padding: 10px 22px; border: 2px solid #2455a4; text-shadow: none; }
-  .pv-velvet { background: repeating-linear-gradient(90deg, #4a0808 0, #7a1212 4%, #9c1c1c 6.5%, #7a1212 9%, #4a0808 13%); }
-  .pv-velvet .mini { color: #e2c7a0; }
-  .pv-olive { background: radial-gradient(circle at 50% 40%, #f3efe2, #d9d3bc); }
-  .pv-olive .mini { color: #3a3a32; text-shadow: none; }
-  .pv-olive .mini .amp { color: #7f8453; }
-
-  .dc-body { padding: 22px 24px 26px; }
-  .dc-tag { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
-  .dc-title { font-family: var(--font-heading); font-size: 26px; margin: 6px 0 8px; }
-  .dc-desc { color: var(--muted); font-size: 17px; }
-  .dc-open {
-    display: inline-block; margin-top: 16px;
-    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
-  }
-  .dc-open::after { content: " \2192"; }
-
-  .hub-foot { text-align: center; padding: 0 24px 60px; color: var(--muted); font-size: 15px; }
-  .hub-foot .script { font-family: var(--font-script); font-size: 30px; color: var(--gold); display: block; margin-bottom: 6px; }
-
-  @media (max-width: 720px) {
-    .grid { grid-template-columns: 1fr; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Moul&family=Noto+Serif+Khmer:wght@400;500;600&family=Kantumruy+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/themes-base.css" />
+<link rel="stylesheet" href="assets/css/olive.css" />
+<script src="assets/js/palette.js" data-theme="olive"></script>
 </head>
-<body>
+<body class="t-olive" data-open-ms="2700">
 
-<header class="hub-head">
-  <p class="kicker">The Wedding of</p>
-  <h1 class="names">Oun Chounry <span class="amp">&amp;</span> Sorm Pisey</h1>
-  <p class="date">18&ndash;19 December 2026</p>
-  <div class="ornament"><span>&#10047;</span></div>
-  <p class="prompt">Choose a design to preview</p>
-</header>
+<a class="hub-link" href="designs.html" data-feature="designs">&larr; All designs</a>
 
-<main class="grid">
-  <!-- Story scroll -->
-  <a class="design-card" href="story.html">
-    <div class="dc-preview pv-story">
-      <div class="dc-photo" style="background-image:url('assets/photos/7b.jpg')"></div>
-      <div class="mini">A Wedding Story</div>
-    </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 1</p>
-      <h2 class="dc-title">Full-Screen Story</h2>
-      <p class="dc-desc">Cinematic full-screen panels with snap-scrolling, big photos, progress dots and a swipeable film-strip gallery.</p>
-      <span class="dc-open">Open</span>
-    </div>
-  </a>
+<div class="leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <!-- Split screen -->
-  <a class="design-card" href="split.html">
-    <div class="dc-preview pv-split">
-      <div class="mini">Split View</div>
+<!-- ============ INTRO ============ -->
+<div class="intro" aria-label="Open the wedding invitation">
+  <div class="letter" aria-hidden="true">
+    <div class="fold top">
+      <div class="face in"><p class="kick">Together with their families</p></div>
+      <div class="face out"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg><p class="lt-names">Chounry <span class="script">&amp;</span> Pisey</p><span class="wax">C&amp;P</span></div>
     </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 2</p>
-      <h2 class="dc-title">Split Screen</h2>
-      <p class="dc-desc">A fixed photo slideshow on one side, elegant content scrolling on the other. Modern and editorial.</p>
-      <span class="dc-open">Open</span>
+    <div class="fold mid">
+      <div class="face in"><p class="lt-big">Oun Chounry<span class="script">&amp;</span>Sorm Pisey</p></div>
     </div>
-  </a>
+    <div class="fold bot">
+      <div class="face in"><p class="kick">18 &middot; 19 December 2026</p><p class="lt-place">Siem Reap, Cambodia</p></div>
+      <div class="face out"></div>
+    </div>
+  </div>
+  <p class="intro-hint">Unfold the letter</p>
+</div>
 
-  <!-- Emerald seal -->
-  <a class="design-card" href="emerald.html">
-    <div class="dc-preview pv-emerald">
-      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
-    </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 3</p>
-      <h2 class="dc-title">Emerald Seal</h2>
-      <p class="dc-desc">Break the wax seal and the card slides out of the envelope to become the page. Gold flourishes draw themselves and the countdown turns like a flip clock.</p>
-      <span class="dc-open">Open</span>
-    </div>
-  </a>
+<!-- ============ CONTENT ============ -->
+<main class="content">
 
-  <!-- Palace gates -->
-  <a class="design-card" href="palace.html">
-    <div class="dc-preview pv-palace">
-      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+  <!-- Welcome -->
+  <section class="sec hero" data-scroll=".branch">
+    <div class="wrap">
+      <svg class="branch l" viewBox="0 0 80 360" aria-hidden="true"><path class="stem" pathLength="1" d="M60 356 C30 300 56 240 34 180 C16 130 44 70 30 6" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse style="--k:0" cx="48" cy="320" rx="16" ry="5.5" transform="rotate(-30 48 320)"/><ellipse style="--k:1" cx="30" cy="290" rx="16" ry="5.5" transform="rotate(40 30 290)"/><ellipse style="--k:2" cx="50" cy="250" rx="16" ry="5.5" transform="rotate(-40 50 250)"/><ellipse style="--k:3" cx="26" cy="215" rx="16" ry="5.5" transform="rotate(35 26 215)"/><ellipse style="--k:4" cx="44" cy="180" rx="16" ry="5.5" transform="rotate(-35 44 180)"/><ellipse style="--k:5" cx="22" cy="145" rx="16" ry="5.5" transform="rotate(40 22 145)"/><ellipse style="--k:6" cx="44" cy="110" rx="16" ry="5.5" transform="rotate(-30 44 110)"/><ellipse style="--k:7" cx="24" cy="78" rx="16" ry="5.5" transform="rotate(35 24 78)"/><ellipse style="--k:8" cx="40" cy="44" rx="16" ry="5.5" transform="rotate(-30 40 44)"/><ellipse style="--k:9" cx="28" cy="18" rx="16" ry="5.5" transform="rotate(30 28 18)"/></g><g style="fill: var(--wine)" opacity=".85"><circle style="--k:3" cx="38" cy="232" r="5"/><circle style="--k:7" cx="34" cy="96" r="5"/></g></svg><svg class="branch r" viewBox="0 0 80 360" aria-hidden="true"><path class="stem" pathLength="1" d="M60 356 C30 300 56 240 34 180 C16 130 44 70 30 6" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse style="--k:0" cx="48" cy="320" rx="16" ry="5.5" transform="rotate(-30 48 320)"/><ellipse style="--k:1" cx="30" cy="290" rx="16" ry="5.5" transform="rotate(40 30 290)"/><ellipse style="--k:2" cx="50" cy="250" rx="16" ry="5.5" transform="rotate(-40 50 250)"/><ellipse style="--k:3" cx="26" cy="215" rx="16" ry="5.5" transform="rotate(35 26 215)"/><ellipse style="--k:4" cx="44" cy="180" rx="16" ry="5.5" transform="rotate(-35 44 180)"/><ellipse style="--k:5" cx="22" cy="145" rx="16" ry="5.5" transform="rotate(40 22 145)"/><ellipse style="--k:6" cx="44" cy="110" rx="16" ry="5.5" transform="rotate(-30 44 110)"/><ellipse style="--k:7" cx="24" cy="78" rx="16" ry="5.5" transform="rotate(35 24 78)"/><ellipse style="--k:8" cx="40" cy="44" rx="16" ry="5.5" transform="rotate(-30 40 44)"/><ellipse style="--k:9" cx="28" cy="18" rx="16" ry="5.5" transform="rotate(30 28 18)"/></g><g style="fill: var(--wine)" opacity=".85"><circle style="--k:3" cx="38" cy="232" r="5"/><circle style="--k:7" cx="34" cy="96" r="5"/></g></svg>
+      <figure class="hero-photo rv"><img src="assets/photos/6a.jpg" alt="Chounry and Pisey"></figure>
+      <p class="eyebrow rv">Together with their families</p>
+      <h1 class="names rv d1">Oun Chounry <span class="amp">&amp;</span> Sorm Pisey</h1>
+      <p class="date rv d2">18 &middot; 19 December 2026</p>
+      <p class="place rv d2">Siem Reap, Cambodia</p>
     </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 4</p>
-      <h2 class="dc-title">Palace Gates</h2>
-      <p class="dc-desc">Palace doors swing open and you walk through them. Blur-in reveals, gold sheen across titles, twinkling sparkles and drifting light.</p>
-      <span class="dc-open">Open</span>
-    </div>
-  </a>
+  </section>
 
-  <!-- Amalfi lemons -->
-  <a class="design-card" href="amalfi.html">
-    <div class="dc-preview pv-amalfi">
-      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+  <!-- Countdown -->
+  <section class="sec s-count">
+    <div class="sec-photo" aria-hidden="true"><img src="assets/photos/7b.jpg" loading="lazy" decoding="async" alt=""></div>
+    <div class="wrap center">
+      <span class="eyebrow rv">Save the Date</span>
+      <h2 class="title rv">Counting the days</h2>
+      <div class="divider rv"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg></div>
+      <div class="countdown rv d1">
+        <div class="unit"><span class="num" data-cd="days">0</span><span class="lbl">Days</span></div>
+        <div class="unit"><span class="num" data-cd="hours">00</span><span class="lbl">Hours</span></div>
+        <div class="unit"><span class="num" data-cd="minutes">00</span><span class="lbl">Minutes</span></div>
+        <div class="unit"><span class="num" data-cd="seconds">00</span><span class="lbl">Seconds</span></div>
+      </div>
     </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 5</p>
-      <h2 class="dc-title">Amalfi Lemons</h2>
-      <p class="dc-desc">A postcard flips and zooms into a sideways album. Swipe page by page; titles flip up and polaroids drop in.</p>
-      <span class="dc-open">Open</span>
-    </div>
-  </a>
+  </section>
 
-  <!-- Velvet curtain -->
-  <a class="design-card" href="velvet.html">
-    <div class="dc-preview pv-velvet">
-      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+  <!-- Program -->
+  <section class="sec s-program">
+    <div class="wrap center">
+      <span class="eyebrow rv">Two days of celebration</span>
+      <h2 class="title rv">Wedding Program</h2>
+      <div class="divider rv"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg></div>
+      <div class="timeline" data-scroll>
+        <div class="tl-item rv">
+          <p class="tl-day">Day 1 · Friday 18 December</p>
+          <p class="tl-time">2:00 PM</p>
+          <p class="tl-name">Sen Krong Pealy</p>
+          <p class="tl-desc">An offering to the guardian spirits, asking them to bless the wedding.</p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">3:20 PM</p>
+          <p class="tl-name">Hair-cutting Ceremony</p>
+          <p class="tl-desc">The couple's hair is trimmed for a fresh start together.</p>
+          <p class="tl-dress"><i style="--c:#708238"></i><i style="--c:#a3b86c"></i><span>Wear olive or matcha</span></p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">5:00 PM</p>
+          <p class="tl-name">Monks' Blessing</p>
+          <p class="tl-desc">Monks chant prayers of blessing for the couple.</p>
+          <p class="tl-dress"><i style="--c:#ffffff"></i><i style="--c:#c0c0c0"></i><span>Wear white and silver</span></p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">6:30 PM</p>
+          <p class="tl-name">Jeav Khan Sla</p>
+          <p class="tl-desc">A playful exchange where the groom's family 'buys' the betel-nut offering.</p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-day">Day 2 · Saturday 19 December</p>
+          <p class="tl-time">6:00 AM</p>
+          <p class="tl-name">Greeting the Sun</p>
+          <p class="tl-desc">Morning prayers to the rising sun.</p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">7:00 AM</p>
+          <p class="tl-name">Gift Procession</p>
+          <p class="tl-desc">The groom's procession carries gifts into the wedding pavilion.</p>
+          <p class="tl-dress"><i style="--c:#d4af37"></i><span>Wear gold</span></p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">9:00 AM</p>
+          <p class="tl-name">Rings and Marriage Registration</p>
+          <p class="tl-desc">The couple exchange rings and sign their marriage certificate.</p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">10:00 AM</p>
+          <p class="tl-name">Candle Blessing and Knot-tying</p>
+          <p class="tl-desc">Candles circle the couple, then family tie red threads on their wrists.</p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">11:00 AM</p>
+          <p class="tl-name">Lunch</p>
+          <p class="tl-desc">Please join us for lunch.</p>
+        </div>
+        <div class="tl-item rv">
+          <p class="tl-time">5:00 PM</p>
+          <p class="tl-name">Wedding Dinner</p>
+          <p class="tl-desc">Dinner, music and dancing. Come celebrate with us!</p>
+          <p class="tl-dress"><i style="--c:#f3e9d2"></i><i style="--c:#f4c2c9"></i><span>Wear cream or soft lotus pink</span></p>
+        </div>
+      </div>
+      <p class="tl-note rv">The dinner is at Borey Apeapipea Restaurant, Building C.</p>
+      <div class="dress-code rv">
+        <p class="eyebrow">Dress Code</p>
+        <p class="dress-dots"><i style="--c:#c9b49c"></i><i style="--c:#e8aab4"></i><i style="--c:#5c2a3d"></i><i style="--c:#4e7d68"></i></p>
+      </div>
     </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 6</p>
-      <h2 class="dc-title">Velvet Curtain</h2>
-      <p class="dc-desc">Curtains part and stay as the stage frame. Full-screen Acts snap into place under a roaming spotlight, with iris reveals.</p>
-      <span class="dc-open">Open</span>
-    </div>
-  </a>
+  </section>
 
-  <!-- Olive letter -->
-  <a class="design-card" href="olive.html">
-    <div class="dc-preview pv-olive">
-      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+  <!-- Gallery -->
+  <section class="sec s-gallery">
+    <div class="wrap center">
+      <span class="eyebrow rv">Memories</span>
+      <h2 class="title rv">Our Moments</h2>
+      <div class="divider rv"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg></div>
+      <div class="gallery">
+        <figure class="rv d1"><img src="assets/photos/1.jpg" loading="lazy" decoding="async" alt="Together at Angkor Wat"></figure>
+        <figure class="rv d2"><img src="assets/photos/11.jpg" loading="lazy" decoding="async" alt="Beneath the parasol"></figure>
+        <figure class="rv d3"><img src="assets/photos/3.jpg" loading="lazy" decoding="async" alt="The bride in Khmer dress"></figure>
+        <figure class="rv d1"><img src="assets/photos/2.jpg" loading="lazy" decoding="async" alt="The bride in white"></figure>
+        <figure class="rv d2"><img src="assets/photos/12.jpg" loading="lazy" decoding="async" alt="Floating candles"></figure>
+        <figure class="rv d3"><img src="assets/photos/10.jpg" loading="lazy" decoding="async" alt="Under the veil"></figure>
+        <figure class="rv d1"><img src="assets/photos/14.jpeg" loading="lazy" decoding="async" alt="A quiet moment at Angkor"></figure>
+        <figure class="rv d2"><img src="assets/photos/15.jpeg" loading="lazy" decoding="async" alt="A kiss under the parasol"></figure>
+        <figure class="rv d3"><img src="assets/photos/9.jpg" loading="lazy" decoding="async" alt="Dancing together"></figure>
+      </div>
     </div>
-    <div class="dc-body">
-      <p class="dc-tag">Design 7</p>
-      <h2 class="dc-title">Olive Letter</h2>
-      <p class="dc-desc">A sealed letter unfolds and grows into the page. Branches grow, the timeline stem sprouts leaves as you scroll, and leaves drift down.</p>
-      <span class="dc-open">Open</span>
+  </section>
+
+  <!-- Venue -->
+  <section class="sec s-venue">
+    <div class="wrap center">
+      <span class="eyebrow rv">Where</span>
+      <h2 class="title rv">The Venue</h2>
+      <div class="divider rv"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg></div>
+      <div class="venue-card rv d1">
+        <figure class="venue-photo"><img src="assets/photos/4.jpg" loading="lazy" decoding="async" alt="Chounry and Pisey"></figure>
+        <h3>Angkor Wat</h3>
+        <p class="addr">Siem Reap, Cambodia &middot; placeholder address</p>
+        <div class="map">
+          <iframe src="https://www.google.com/maps?q=Angkor+Wat,+Siem+Reap,+Cambodia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Wedding venue map"></iframe>
+        </div>
+        <a class="btn" href="https://www.google.com/maps?q=Angkor+Wat,+Siem+Reap,+Cambodia" target="_blank" rel="noopener">Get Directions</a>
+      </div>
     </div>
-  </a>
+  </section>
+
+  <!-- Gift -->
+  <section data-feature="gift" class="sec s-gift">
+    <div class="wrap center">
+      <span class="eyebrow rv">With love</span>
+      <h2 class="title rv">Wedding Gift</h2>
+      <div class="divider rv"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg></div>
+      <p class="sub rv">Your presence is the greatest gift of all. Should you wish to honor us further, a contribution can be sent below.</p>
+      <div class="gift-card rv d1">
+        <img src="assets/gift/qr-placeholder.svg" alt="Wedding gift QR code">
+        <p>Scan with your banking app to send a gift</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farewell -->
+  <footer class="sec closing">
+    <div class="wrap">
+      <div class="olive-top rv"><svg class="sprig" viewBox="0 0 220 60" aria-hidden="true"><path class="stem" pathLength="1" d="M8 40 C60 30 140 28 212 20" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" opacity=".9"><ellipse style="--k:1" cx="40" cy="28" rx="11" ry="4" transform="rotate(-25 40 28)"/><ellipse style="--k:2" cx="52" cy="44" rx="11" ry="4" transform="rotate(20 52 44)"/><ellipse style="--k:3" cx="80" cy="22" rx="12" ry="4" transform="rotate(-28 80 22)"/><ellipse style="--k:4" cx="94" cy="40" rx="12" ry="4" transform="rotate(18 94 40)"/><ellipse style="--k:5" cx="124" cy="17" rx="12" ry="4" transform="rotate(-25 124 17)"/><ellipse style="--k:6" cx="138" cy="35" rx="12" ry="4" transform="rotate(16 138 35)"/><ellipse style="--k:7" cx="168" cy="13" rx="11" ry="4" transform="rotate(-22 168 13)"/><ellipse style="--k:8" cx="180" cy="30" rx="11" ry="4" transform="rotate(14 180 30)"/></g><g fill="currentColor"><ellipse style="--k:5" cx="66" cy="38" rx="5" ry="6.5"/><ellipse style="--k:8" cx="152" cy="28" rx="5" ry="6.5"/></g></svg></div>
+      <figure class="closing-photo rv"><img src="assets/photos/8.jpg" loading="lazy" decoding="async" alt="Chounry and Pisey"></figure>
+      <p class="script rv">See you there</p>
+      <p class="nm rv d1">Chounry &amp; Pisey</p>
+      <p class="thanks rv d2">With love &amp; gratitude</p>
+    </div>
+  </footer>
+
 </main>
 
-<footer class="hub-foot">
-  <span class="script">Oun &amp; Sorm</span>
-  Pick your favorite &mdash; you can always change it later.
-</footer>
+<!-- Lightbox -->
+<div class="lightbox">
+  <button class="lx lx-close" aria-label="Close">&times;</button>
+  <button class="lx lx-prev" aria-label="Previous">&#8249;</button>
+  <img src="" alt="" />
+  <button class="lx lx-next" aria-label="Next">&#8250;</button>
+</div>
 
+<script src="assets/js/features.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="assets/js/locale.js"></script>
+<script src="assets/js/themes.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

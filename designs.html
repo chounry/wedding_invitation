@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chounry &amp; Pisey — Choose a Design</title>
+<meta name="description" content="Preview the wedding invitation designs for Oun Chounry &amp; Sorm Pisey." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14100d;
+    --bg-2: #1d1712;
+    --gold: #d4af5f;
+    --gold-deep: #b8901f;
+    --cream: #f4ecdd;
+    --muted: #a99c86;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-script: "Great Vibes", cursive;
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Cormorant Garamond", Georgia, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-body);
+    background: radial-gradient(circle at 50% -10%, #2a211a 0%, var(--bg) 55%);
+    color: var(--cream);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .hub-head { text-align: center; padding: 72px 24px 20px; }
+  .hub-head .kicker { font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); }
+  .hub-head .names {
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 7vw, 74px);
+    font-weight: 600;
+    margin: 14px 0 6px;
+    line-height: 1.1;
+  }
+  .hub-head .names .amp { font-family: var(--font-script); font-weight: 400; color: var(--gold); font-size: 0.62em; }
+  .hub-head .date { letter-spacing: 0.2em; text-transform: uppercase; font-size: 15px; color: var(--muted); }
+  .hub-head .prompt { margin-top: 20px; font-style: italic; font-size: 20px; color: var(--cream); opacity: 0.9; }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 20px 0 6px; }
+  .ornament::before, .ornament::after { content: ""; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .ornament::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .ornament span { color: var(--gold); }
+
+  .grid {
+    max-width: 1080px;
+    margin: 30px auto 80px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+  .design-card {
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-2);
+    border: 1px solid rgba(212,175,95,0.22);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s;
+    position: relative;
+  }
+  .design-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212,175,95,0.6);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.55);
+  }
+  .dc-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .dc-preview .mini {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    z-index: 2;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.5);
+  }
+  .dc-preview .mini .amp { font-family: var(--font-script); color: var(--gold); }
+  .dc-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .dc-photo::after { content: ""; position: absolute; inset: 0; background: rgba(15,11,8,0.5); }
+
+  /* preview flavors */
+  .pv-story  { color: #f4ecdd; }
+  .pv-split  { background: linear-gradient(120deg, #b9765a 0 50%, #faf7f2 50% 100%); }
+  .pv-split .mini { color: #2a2521; }
+  .pv-emerald { background: radial-gradient(circle at 50% 30%, #145643, #031e16); }
+  .pv-emerald .mini { color: #d8c7a5; }
+  .pv-palace { background: linear-gradient(90deg, #ebdfc6, #f8f1e2 49.6%, #c8aa71 49.8% 50.2%, #f8f1e2 50.4%, #ebdfc6); }
+  .pv-palace .mini { color: #a77d3f; text-shadow: none; }
+  .pv-amalfi {
+    background-color: #fffdf8;
+    background-image:
+      radial-gradient(circle at 50% 50%, #f4d342 0 6px, transparent 7px),
+      radial-gradient(circle at 50% 50%, transparent 0 17px, #2455a4 18px 20px, transparent 21px),
+      radial-gradient(circle at 0 0, #173b8f 0 13px, transparent 14px),
+      radial-gradient(circle at 100% 0, #173b8f 0 13px, transparent 14px),
+      radial-gradient(circle at 0 100%, #173b8f 0 13px, transparent 14px),
+      radial-gradient(circle at 100% 100%, #173b8f 0 13px, transparent 14px);
+    background-size: 56px 56px;
+  }
+  .pv-amalfi .mini { color: #173b8f; background: #fffdf8; padding: 10px 22px; border: 2px solid #2455a4; text-shadow: none; }
+  .pv-velvet { background: repeating-linear-gradient(90deg, #4a0808 0, #7a1212 4%, #9c1c1c 6.5%, #7a1212 9%, #4a0808 13%); }
+  .pv-velvet .mini { color: #e2c7a0; }
+  .pv-olive { background: radial-gradient(circle at 50% 40%, #f3efe2, #d9d3bc); }
+  .pv-olive .mini { color: #3a3a32; text-shadow: none; }
+  .pv-olive .mini .amp { color: #7f8453; }
+
+  .dc-body { padding: 22px 24px 26px; }
+  .dc-tag { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .dc-title { font-family: var(--font-heading); font-size: 26px; margin: 6px 0 8px; }
+  .dc-desc { color: var(--muted); font-size: 17px; }
+  .dc-open {
+    display: inline-block; margin-top: 16px;
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+  }
+  .dc-open::after { content: " \2192"; }
+
+  .hub-foot { text-align: center; padding: 0 24px 60px; color: var(--muted); font-size: 15px; }
+  .hub-foot .script { font-family: var(--font-script); font-size: 30px; color: var(--gold); display: block; margin-bottom: 6px; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hub-head">
+  <p class="kicker">The Wedding of</p>
+  <h1 class="names">Oun Chounry <span class="amp">&amp;</span> Sorm Pisey</h1>
+  <p class="date">18&ndash;19 December 2026</p>
+  <div class="ornament"><span>&#10047;</span></div>
+  <p class="prompt">Choose a design to preview</p>
+</header>
+
+<main class="grid">
+  <!-- Story scroll -->
+  <a class="design-card" href="story.html">
+    <div class="dc-preview pv-story">
+      <div class="dc-photo" style="background-image:url('assets/photos/7b.jpg')"></div>
+      <div class="mini">A Wedding Story</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 1</p>
+      <h2 class="dc-title">Full-Screen Story</h2>
+      <p class="dc-desc">Cinematic full-screen panels with snap-scrolling, big photos, progress dots and a swipeable film-strip gallery.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+
+  <!-- Split screen -->
+  <a class="design-card" href="split.html">
+    <div class="dc-preview pv-split">
+      <div class="mini">Split View</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 2</p>
+      <h2 class="dc-title">Split Screen</h2>
+      <p class="dc-desc">A fixed photo slideshow on one side, elegant content scrolling on the other. Modern and editorial.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+
+  <!-- Emerald seal -->
+  <a class="design-card" href="emerald.html">
+    <div class="dc-preview pv-emerald">
+      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 3</p>
+      <h2 class="dc-title">Emerald Seal</h2>
+      <p class="dc-desc">Break the wax seal and the card slides out of the envelope to become the page. Gold flourishes draw themselves and the countdown turns like a flip clock.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+
+  <!-- Palace gates -->
+  <a class="design-card" href="palace.html">
+    <div class="dc-preview pv-palace">
+      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 4</p>
+      <h2 class="dc-title">Palace Gates</h2>
+      <p class="dc-desc">Palace doors swing open and you walk through them. Blur-in reveals, gold sheen across titles, twinkling sparkles and drifting light.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+
+  <!-- Amalfi lemons -->
+  <a class="design-card" href="amalfi.html">
+    <div class="dc-preview pv-amalfi">
+      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 5</p>
+      <h2 class="dc-title">Amalfi Lemons</h2>
+      <p class="dc-desc">A postcard flips and zooms into a sideways album. Swipe page by page; titles flip up and polaroids drop in.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+
+  <!-- Velvet curtain -->
+  <a class="design-card" href="velvet.html">
+    <div class="dc-preview pv-velvet">
+      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 6</p>
+      <h2 class="dc-title">Velvet Curtain</h2>
+      <p class="dc-desc">Curtains part and stay as the stage frame. Full-screen Acts snap into place under a roaming spotlight, with iris reveals.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+
+  <!-- Olive letter -->
+  <a class="design-card" href="index.html">
+    <div class="dc-preview pv-olive">
+      <div class="mini">Chounry <span class="amp">&amp;</span> Pisey</div>
+    </div>
+    <div class="dc-body">
+      <p class="dc-tag">Design 7</p>
+      <h2 class="dc-title">Olive Letter</h2>
+      <p class="dc-desc">A sealed letter unfolds and grows into the page. Branches grow, the timeline stem sprouts leaves as you scroll, and leaves drift down.</p>
+      <span class="dc-open">Open</span>
+    </div>
+  </a>
+</main>
+
+<footer class="hub-foot">
+  <span class="script">Oun &amp; Sorm</span>
+  Pick your favorite &mdash; you can always change it later.
+</footer>
+
+</body>
+</html>

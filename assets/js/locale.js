@@ -2,7 +2,7 @@
    text is already translated when titles get split into letters.
    Text and aria-label / alt / title attributes are looked up in KM by their exact
    English wording, so the markup stays plain English; when you add or reword copy
-   on a page, add the matching line here. Choice order: ?lang=km|en, last pick, English. */
+   on a page, add the matching line here. Choice order: ?lang=km|en, last pick, Khmer. */
 (function () {
   "use strict";
 
@@ -69,7 +69,7 @@
 
     // program
     "Two days of celebration": "ពិធីមង្គលការរយៈពេលពីរថ្ងៃ",
-    "Wedding Program": "កម្មវិធីមង្គលការ",
+    "Wedding Program": "កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍",
     "Fri 18 Dec": "សុក្រ ១៨ ធ្នូ",
     "Sat 19 Dec": "សៅរ៍ ១៩ ធ្នូ",
     "7:00 AM": "ម៉ោង ៧:០០ ព្រឹក",
@@ -88,6 +88,28 @@
     "Knot-tying: family and guests bless the couple with red threads.": "ក្រុមគ្រួសារ និងភ្ញៀវកិត្តិយស ចងដៃប្រសិទ្ធពរដល់កូនកំលោះ កូនក្រមុំ ដោយអំបោះក្រហម។",
     "Wedding Reception": "ពិធីជប់លៀងមង្គលការ",
     "Dinner, music and dancing. Come celebrate with us!": "អាហារពេលល្ងាច តន្ត្រី និងរាំកម្សាន្ត។ សូមអញ្ជើញមកអបអរជាមួយយើង!",
+    "Day 1 · Friday 18 December": "កម្មវិធីថ្ងៃទី១៖ ថ្ងៃសុក្រ ទី១៨ ខែធ្នូ ឆ្នាំ២០២៦",
+    "Day 2 · Saturday 19 December": "កម្មវិធីថ្ងៃទី២៖ ថ្ងៃសៅរ៍ ទី១៩ ខែធ្នូ ឆ្នាំ២០២៦",
+    "2:00 PM": "ម៉ោង ២:០០ រសៀល",
+    "3:20 PM": "ម៉ោង ៣:២០ រសៀល",
+    "6:30 PM": "ម៉ោង ៦:៣០ ល្ងាច",
+    "6:00 AM": "ម៉ោង ៦:០០ ព្រឹក",
+    "10:00 AM": "ម៉ោង ១០:០០ ព្រឹក",
+    "11:00 AM": "ម៉ោង ១១:០០ ព្រឹក",
+    "Sen Krong Pealy": "ពិធីសែនក្រុងពាលី",
+    "Hair-cutting Ceremony": "ពិធីកាត់សក់បង្កក់សិរី",
+    "Jeav Khan Sla": "ពិធីជាវខាន់ស្លា",
+    "Greeting the Sun": "ពិធីសំពះព្រះអាទិត្យ",
+    "Gift Procession": "ពិធីហែជំនូន (កំណត់) ចូលរោងជ័យ",
+    "Rings and Marriage Registration": "ពិធីបំពាក់ចិញ្ជៀន និងចុះសំបុត្រអាពាហ៍ពិពាហ៍",
+    "Candle Blessing and Knot-tying": "ពិធីបង្វិលពពិល និងសំពះផ្ទឹមសែនចងដៃ",
+    "Lunch": "អញ្ជើញភ្ញៀវកិត្តិយសពិសាអាហារថ្ងៃត្រង់",
+    "Wedding Dinner": "អញ្ជើញភ្ញៀវកិត្តិយសពិសាភោជនាហារពេលល្ងាច",
+    "Wear olive or matcha": "ពណ៌អូលីវ, ម៉ាឆា",
+    "Wear white and silver": "ពណ៌ស + ប្រាក់",
+    "Wear gold": "ពណ៌មាស",
+    "Wear cream or soft lotus pink": "ពណ៌គ្រីម និងផ្កាឈូកស្រាល",
+    "The dinner is at Borey Apeapipea Restaurant, Building C.": "នៅ ភោជនីយដ្ឋាន បុរីអាពាហ៍ពិពាហ៍ អាគារ C ដោយមេត្រីភាព ចប់កម្មវិធី!",
 
     // gallery
     "Memories": "អនុស្សាវរីយ៍",
@@ -133,6 +155,7 @@
 
   var root = document.documentElement;
   var KEY = "lang";
+  var DEFAULT = "km";
   var ATTRS = ["aria-label", "alt", "title"];
   var norm = function (s) { return s.trim().replace(/\s+/g, " "); };
 
@@ -167,8 +190,8 @@
   function ok(l) { return l === "en" || l === "km"; }
 
   var param = new URLSearchParams(location.search).get("lang");
-  var current = ok(param) ? param : ok(load()) ? load() : "en";
-  if (current === "km") apply("km");
+  var current = ok(param) ? param : ok(load()) ? load() : DEFAULT;
+  apply(current);
 
   var tools = document.querySelector(".tools");
   if (!tools) {
@@ -191,7 +214,7 @@
       current = l[0];
       save(current);
       var url = new URL(location.href);
-      if (current === "en") url.searchParams.delete("lang");
+      if (current === DEFAULT) url.searchParams.delete("lang");
       else url.searchParams.set("lang", current);
       history.replaceState(null, "", url);
       apply(current);
