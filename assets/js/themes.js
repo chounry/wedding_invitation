@@ -196,14 +196,37 @@
     cd[k] = document.querySelector('[data-cd="' + k + '"]');
   });
   function pad(n) { return String(n).padStart(2, "0"); }
+  function restartAnimation(el, className) {
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+  }
+  function digitSpan(ch) {
+    var span = document.createElement("span");
+    span.className = "digit";
+    span.appendChild(document.createElement("i")).textContent = ch;
+    return span;
+  }
+  // each digit is its own span, so a theme can roll only the digits that changed (16 → 15 moves the 6 alone)
   function set(el, v) {
     v = digits(v);
     if (el.textContent === v) return;
-    el.textContent = v;
-    // themes can animate .num.flip (e.g. a flip-clock turn)
-    el.classList.remove("flip");
-    void el.offsetWidth;
-    el.classList.add("flip");
+    var chars = v.split("");
+    var spans = el.querySelectorAll(".digit");
+    if (spans.length !== chars.length) {
+      el.textContent = "";
+      chars.forEach(function (ch) { el.appendChild(digitSpan(ch)); });
+    } else {
+      chars.forEach(function (ch, i) {
+        var shown = spans[i].firstChild;
+        if (shown.textContent === ch) return;
+        spans[i].setAttribute("data-old", shown.textContent);
+        shown.textContent = ch;
+        restartAnimation(spans[i], "flip");
+      });
+    }
+    // themes can also animate the whole .num.flip (e.g. a flip-clock turn)
+    restartAnimation(el, "flip");
   }
   var countdownBox = document.querySelector(".countdown");
   var countdownMessages = Array.prototype.slice.call(document.querySelectorAll("[data-cd-msg]"));
@@ -221,7 +244,14 @@
     set(cd.minutes, pad(Math.floor((diff / 60000) % 60)));
     set(cd.seconds, pad(Math.floor((diff / 1000) % 60)));
   }
-  if (cd.days) { tick(); setInterval(tick, 1000); }
+  // wake just after each whole second of the countdown; a plain 1s interval drifts against
+  // the clock and makes some seconds change early and others late
+  function tickOnTheSecond() {
+    tick();
+    var remaining = WEDDING_DATE - new Date();
+    setTimeout(tickOnTheSecond, remaining > 0 ? remaining % 1000 + 15 : 1000);
+  }
+  if (cd.days) tickOnTheSecond();
 
   /* ---------- Language switch (locale.js has already swapped the text) ---------- */
   document.addEventListener("invite:lang", function () {

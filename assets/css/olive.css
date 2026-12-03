@@ -216,8 +216,19 @@ body.opened .branch ellipse, body.opened .branch circle { scale: 1; transition: 
 /* a fixed size, so Khmer digits of different widths don't resize the circles each second */
 .countdown .unit { overflow: hidden; width: 116px; min-width: 0; }
 .countdown .num { white-space: nowrap; }
-.countdown .num.flip { animation: cd-roll 0.6s cubic-bezier(0.25, 1.5, 0.5, 1); }
-@keyframes cd-roll { from { translate: 0 -0.9em; opacity: 0; filter: blur(2px); } }
+/* odometer: only the digit that changed rolls, the old one dropping out as the new one drops in */
+.countdown .digit { display: inline-block; position: relative; clip-path: inset(-0.04em -0.3em); width: 0.62em; text-align: center; }
+/* each slot is as wide as the widest digit, so a narrow 1 never nudges its neighbour */
+:root[lang="km"] .countdown .digit { width: 0.9em; }
+.countdown .digit i { display: inline-block; font-style: normal; }
+:root[lang="km"] .countdown :is(.digit, .digit i) { line-height: 1 !important; }
+.countdown .digit.flip i { animation: digit-in 0.5s cubic-bezier(0.6, 0, 0.2, 1); }
+.countdown .digit.flip::after {
+  content: attr(data-old); position: absolute; inset: 0; text-align: center; opacity: 0;
+  animation: digit-out 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+@keyframes digit-in { from { translate: 0 -1.1em; } }
+@keyframes digit-out { from { translate: 0 0; opacity: 1; } to { translate: 0 1.1em; opacity: 1; } }
 .cd-msg { margin-top: 6px; font-family: var(--font-script); font-size: clamp(40px, 9vw, 64px); color: var(--accent-2); animation: cd-msg-in 1.6s var(--ease) both; }
 :root[lang="km"] .cd-msg { font-family: var(--font-head); font-size: clamp(24px, 6vw, 34px); }
 @keyframes cd-msg-in { from { opacity: 0; filter: blur(6px); scale: 0.92; } }
@@ -269,3 +280,6 @@ body.opened .branch ellipse, body.opened .branch circle { scale: 1; transition: 
 .route { position: absolute; left: 50%; bottom: calc(100% + 6px); width: 60px; height: 120px; margin-left: -30px; overflow: visible; }
 .route-line { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 7; }
 .route-reveal { fill: none; stroke: #fff; stroke-width: 10; stroke-dasharray: 1; stroke-dashoffset: calc(1 - min(1, max(0, (var(--p, 1) - 0.4) * 3))); }
+
+/* Moul is much wider than Great Vibes: scale the Khmer farewell to stay on one line on phones */
+:root[lang="km"] .closing .script { font-size: clamp(28px, 11vw, 64px); white-space: nowrap; }
